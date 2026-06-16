@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MemoryDataEngine\Models\Column.cs" Link="Engine\Models\Column.cs" />
+    <Compile Include="..\MemoryDataEngine\Models\Database.cs" Link="Engine\Models\Database.cs" />
+    <Compile Include="..\MemoryDataEngine\Models\Schema.cs" Link="Engine\Models\Schema.cs" />
+    <Compile Include="..\MemoryDataEngine\Models\Table.cs" Link="Engine\Models\Table.cs" />
+    <Compile Include="..\MemoryDataEngine\Service\DatabaseClient.cs" Link="Engine\Service\DatabaseClient.cs" />
+    <Compile Include="..\MemoryDataEngine\Service\DataOperations\*.cs" Link="Engine\Service\DataOperations\%(Filename)%(Extension)" />
+    <Compile Include="..\MemoryDataEngine\Service\DataOperations\Operations\*.cs" Link="Engine\Service\DataOperations\Operations\%(Filename)%(Extension)" />
+    <Compile Include="..\MemoryDataEngine\Service\QuerySystem\ICondition.cs" Link="Engine\Service\QuerySystem\ICondition.cs" />
+    <Compile Include="..\MemoryDataEngine\Service\QuerySystem\AndCondition.cs" Link="Engine\Service\QuerySystem\AndCondition.cs" />
+    <Compile Include="..\MemoryDataEngine\Service\QuerySystem\OrCondition.cs" Link="Engine\Service\QuerySystem\OrCondition.cs" />
+    <Compile Include="..\MemoryDataEngine\Service\QuerySystem\CompositeCondition.cs" Link="Engine\Service\QuerySystem\CompositeCondition.cs" />
+  </ItemGroup>
+
+</Project>

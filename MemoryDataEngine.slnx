@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MemoryDataEngine/MemoryDataEngine.csproj" />
+  <Project Path="MemoryDataEngineApi/MemoryDataEngineApi.csproj" Id="f7c2921c-32bd-472d-9eb6-58a62bbf5347" />
+</Solution>

@@ -1,0 +1,201 @@
+<Window x:Class="MemoryDataEngine.Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Memory Data Engine - Professional Client" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen" Background="#1a1a2e">
+    
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#0f3460"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8" 
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#16213e"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#16213e"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#0f3460"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="5"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#e94560"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#0f3460">
+            <Grid>
+                <TextBlock Text="🗄️ Memory Data Engine" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center" 
+                           Margin="30,0"/>
+                <TextBlock Text="Professional Database Client" 
+                           FontSize="14" 
+                           Foreground="#e94560"
+                           VerticalAlignment="Bottom" 
+                           Margin="30,0,0,15"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel - Operations -->
+            <Border Grid.Column="0" Background="#16213e" CornerRadius="12" Margin="0,0,10,0" Padding="20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="📋 Table Operations" Style="{StaticResource HeaderText}"/>
+                        
+                        <!-- Create Table -->
+                        <TextBlock Text="Table Name:" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtTableName" Style="{StaticResource ModernTextBox}"/>
+                        
+                        <TextBlock Text="Columns (Name:Type, comma-separated):" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtColumns" Style="{StaticResource ModernTextBox}" 
+                                 Text="id:Int, name:String, active:Bool"/>
+                        
+                        <Button Content="➕ Create Table" Style="{StaticResource ModernButton}" Click="CreateTable_Click"/>
+                        <Button Content="🗑️ Remove Table" Style="{StaticResource ModernButton}" Click="RemoveTable_Click"/>
+
+                        <TextBlock Text="📝 Row Operations" Style="{StaticResource HeaderText}" Margin="0,20,0,0"/>
+                        
+                        <TextBlock Text="Row Data (key:value, comma-separated):" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtRowData" Style="{StaticResource ModernTextBox}" 
+                                 Text="id:1, name:John, active:true"/>
+                        
+                        <Button Content="➕ Insert Row" Style="{StaticResource ModernButton}" Click="InsertRow_Click"/>
+
+                        <TextBlock Text="🔍 Query Operations" Style="{StaticResource HeaderText}" Margin="0,20,0,0"/>
+                        
+                        <TextBlock Text="Column Name:" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtQueryColumn" Style="{StaticResource ModernTextBox}" Text="id"/>
+                        
+                        <TextBlock Text="Value:" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtQueryValue" Style="{StaticResource ModernTextBox}" Text="1"/>
+                        
+                        <Button Content="🔍 Query Rows" Style="{StaticResource ModernButton}" Click="QueryRows_Click"/>
+                        <Button Content="🗑️ Delete Rows" Style="{StaticResource ModernButton}" Click="DeleteRows_Click"/>
+
+                        <TextBlock Text="✏️ Update Operations" Style="{StaticResource HeaderText}" Margin="0,20,0,0"/>
+                        
+                        <TextBlock Text="New Values (key:value):" Foreground="White" Margin="0,10,0,5"/>
+                        <TextBox x:Name="txtUpdateValues" Style="{StaticResource ModernTextBox}" 
+                                 Text="name:Jane, active:false"/>
+                        
+                        <Button Content="✏️ Update Rows" Style="{StaticResource ModernButton}" Click="UpdateRows_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right Panel - Results -->
+            <Border Grid.Column="1" Background="#16213e" CornerRadius="12" Margin="10,0,0,0" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="📊 Results" Style="{StaticResource HeaderText}"/>
+
+                    <DataGrid x:Name="dgResults" 
+                              Grid.Row="1"
+                              Margin="0,10,0,10"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              Background="#1a1a2e"
+                              Foreground="White"
+                              BorderBrush="#0f3460"
+                              BorderThickness="2"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#0f3460"
+                              RowBackground="#16213e"
+                              AlternatingRowBackground="#1a1a2e"
+                              ColumnHeaderHeight="40"
+                              RowHeight="35">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#0f3460"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="10,5"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#e94560"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Background="#0f3460" CornerRadius="8" Padding="15">
+                        <TextBlock x:Name="txtStatus" 
+                                   Text="Ready to execute operations..." 
+                                   Foreground="White" 
+                                   FontSize="13"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

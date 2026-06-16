@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\MemoryDataEngine.Web.props" />
+</Project>

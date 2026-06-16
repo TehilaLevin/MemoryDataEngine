@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "su+bnrXR2LQ1jxNXqPXdL/gIfrd//X0+zdHkD0gQHA0=",
+  "Source": "MemoryDataEngine.Web",
+  "BasePath": "_content/MemoryDataEngine.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MemoryDataEngine.Web\\wwwroot",
+      "Source": "MemoryDataEngine.Web",
+      "ContentRoot": "C:\\Users\\USER\\OneDrive\\Desktop\\MemoryDataEngine\\MemoryDataEngine.Web\\wwwroot\\",
+      "BasePath": "_content/MemoryDataEngine.Web",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\USER\\OneDrive\\Desktop\\MemoryDataEngine\\MemoryDataEngine.Web\\wwwroot\\index.html",
+      "SourceId": "MemoryDataEngine.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\USER\\OneDrive\\Desktop\\MemoryDataEngine\\MemoryDataEngine.Web\\wwwroot\\",
+      "BasePath": "_content/MemoryDataEngine.Web",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}

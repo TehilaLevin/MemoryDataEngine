@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-Memory Data Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #2196F3;
+        }
+
+        .header h1 {
+            color: #2196F3;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .action-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary { background: #2196F3; color: white; }
+        .btn-success { background: #4CAF50; color: white; }
+        .btn-warning { background: #FF9800; color: white; }
+        .btn-danger { background: #f44336; color: white; }
+        .btn-info { background: #00BCD4; color: white; }
+
+        .data-grid-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .data-grid-container h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table th {
+            background: #2196F3;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #1976D2;
+        }
+
+        table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .modal-header h3 {
+            color: #2196F3;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .btn-cancel {
+            background: #9E9E9E;
+            color: white;
+        }
+
+        .logs-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .logs-container h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .log-entry {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            border-left: 3px solid #2196F3;
+            background: #f5f5f5;
+        }
+
+        .log-success { border-left-color: #4CAF50; }
+        .log-error { border-left-color: #f44336; }
+        .log-info { border-left-color: #2196F3; }
+
+        .table-selector {
+            margin-bottom: 15px;
+        }
+
+        .table-selector select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>In-Memory Data Engine</h1>
+    </div>
+
+    <div class="container">
+        <!-- Action Panel -->
+        <div class="action-panel">
+            <div class="table-selector">
+                <label>Select Table:</label>
+                <select id="tableSelect" onchange="loadTableData()">
+                    <option value="">-- Select a table --</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showModal('createTable')">Create Table</button>
+                <button class="btn btn-success" onclick="showModal('insertRow')">Insert Row</button>
+                <button class="btn btn-warning" onclick="showModal('updateRow')">Update Row</button>
+                <button class="btn btn-danger" onclick="showModal('deleteRow')">Delete Row</button>
+                <button class="btn btn-info" onclick="showModal('queryRow')">Query</button>
+                <button class="btn btn-info" onclick="showModal('copyTable')">Copy Table</button>
+                <button class="btn btn-danger" onclick="removeCurrentTable()">Remove Table</button>
+            </div>
+        </div>
+
+        <!-- Data Grid -->
+        <div class="data-grid-container">
+            <h2>Data View</h2>
+            <div id="dataGrid">
+                <div class="empty-state">Select a table to view data</div>
+            </div>
+        </div>
+
+        <!-- Operation Logs -->
+        <div class="logs-container">
+            <h3>Operation Logs</h3>
+            <div id="logs"></div>
+        </div>
+    </div>
+
+    <!-- Create Table Modal -->
+    <div id="createTableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Table</h3>
+            </div>
+            <div class="form-group">
+                <label>Table Name</label>
+                <input type="text" id="newTableName" placeholder="e.g., Users">
+            </div>
+            <div class="form-group">
+                <label>Columns (Name:Type, comma-separated)</label>
+                <textarea id="newTableColumns" rows="3" placeholder="e.g., id:Int, name:String, email:String"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('createTable')">Cancel</button>
+                <button class="btn btn-primary" onclick="createTable()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insert Row Modal -->
+    <div id="insertRowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Row</h3>
+            </div>
+            <div class="form-group">
+                <label>Row Data (key:value, comma-separated)</label>
+                <textarea id="insertRowData" rows="3" placeholder="e.g., id:1, name:John"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('insertRow')">Cancel</button>
+                <button class="btn btn-success" onclick="insertRow()">Insert</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Row Modal -->
+    <div id="updateRowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Row</h3>
+            </div>
+            <div class="form-group">
+                <label>Search Column</label>
+                <input type="text" id="updateSearchColumn" placeholder="e.g., id">
+            </div>
+            <div class="form-group">
+                <label>Search Value</label>
+                <input type="text" id="updateSearchValue" placeholder="e.g., 1">
+            </div>
+            <div class="form-group">
+                <label>New Values (key:value, comma-separated)</label>
+                <textarea id="updateNewValues" rows="3" placeholder="e.g., name:Jane, email:jane@example.com"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('updateRow')">Cancel</button>
+                <button class="btn btn-warning" onclick="updateRow()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Row Modal -->
+    <div id="deleteRowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Row</h3>
+            </div>
+            <div class="form-group">
+                <label>Column Name</label>
+                <input type="text" id="deleteColumn" placeholder="e.g., id">
+            </div>
+            <div class="form-group">
+                <label>Value</label>
+                <input type="text" id="deleteValue" placeholder="e.g., 1">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('deleteRow')">Cancel</button>
+                <button class="btn btn-danger" onclick="deleteRow()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Query Modal -->
+    <div id="queryRowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Query Rows</h3>
+            </div>
+            <div class="form-group">
+                <label>Column Name</label>
+                <input type="text" id="queryColumn" placeholder="e.g., id">
+            </div>
+            <div class="form-group">
+                <label>Value</label>
+                <input type="text" id="queryValue" placeholder="e.g., 1">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('queryRow')">Cancel</button>
+                <button class="btn btn-info" onclick="queryRows()">Query</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Table Modal -->
+    <div id="copyTableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Copy Table</h3>
+            </div>
+            <div class="form-group">
+                <label>Source Table</label>
+                <input type="text" id="copySourceTable" placeholder="e.g., Users">
+            </div>
+            <div class="form-group">
+                <label>New Table Name</label>
+                <input type="text" id="copyNewTable" placeholder="e.g., UsersCopy">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal('copyTable')">Cancel</button>
+                <button class="btn btn-info" onclick="copyTable()">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(type) {
+            document.getElementById(type + 'Modal').classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').classList.remove('active');
+        }
+
+        function addLog(message, type = 'info') {
+            const logsDiv = document.getElementById('logs');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.insertBefore(logEntry, logsDiv.firstChild);
+        }
+
+        function displayTable(data) {
+            const gridDiv = document.getElementById('dataGrid');
+            if (!data || data.length === 0) {
+                gridDiv.innerHTML = '<div class="empty-state">No data available</div>';
+                return;
+            }
+
+            const keys = Object.keys(data[0]);
+            let html = '<table><thead><tr>';
+            keys.forEach(key => {
+                html += `<th>${key}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            data.forEach(row => {
+                html += '<tr>';
+                keys.forEach(key => {
+                    html += `<td>${row[key]}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            gridDiv.innerHTML = html;
+        }
+
+        async function loadTables() {
+            try {
+                const response = await fetch('/api/table/list', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    const select = document.getElementById('tableSelect');
+                    select.innerHTML = '<option value="">-- Select a table --</option>';
+                    result.tables.forEach(table => {
+                        const option = document.createElement('option');
+                        option.value = table.name;
+                        option.textContent = `${table.name} (${table.rowCount} rows)`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                addLog(`Error loading tables: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadTableData() {
+            const tableName = document.getElementById('tableSelect').value;
+            if (!tableName) {
+                document.getElementById('dataGrid').innerHTML = '<div class="empty-state">Select a table to view data</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/table/data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    displayTable(result.data);
+                    addLog(`Loaded table: ${tableName}`, 'info');
+                } else {
+                    document.getElementById('dataGrid').innerHTML = '<div class="empty-state">Error loading table data</div>';
+                    addLog(`Error: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error loading table data: ${error.message}`, 'error');
+            }
+        }
+
+        async function createTable() {
+            const tableName = document.getElementById('newTableName').value.trim();
+            const columns = document.getElementById('newTableColumns').value.trim();
+
+            if (!tableName || !columns) {
+                addLog('Please enter table name and columns', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/table/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName, columns })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation CreateTable completed successfully: ${result.message}`, 'success');
+                    closeModal('createTable');
+                    await loadTables();
+                    document.getElementById('newTableName').value = '';
+                    document.getElementById('tableSelect').value = tableName;
+                    await loadTableData();
+                } else {
+                    addLog(`Operation CreateTable failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function insertRow() {
+            const tableName = document.getElementById('tableSelect').value;
+            const rowData = document.getElementById('insertRowData').value.trim();
+
+            if (!tableName) {
+                addLog('Please select a table first', 'error');
+                return;
+            }
+
+            if (!rowData) {
+                addLog('Please enter row data', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/row/insert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName, rowData })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation InsertRow completed successfully: ${result.message}`, 'success');
+                    closeModal('insertRow');
+                    await loadTableData();
+                    document.getElementById('insertRowData').value = '';
+                } else {
+                    addLog(`Operation InsertRow failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function updateRow() {
+            const tableName = document.getElementById('tableSelect').value;
+            const columnName = document.getElementById('updateSearchColumn').value.trim();
+            const value = document.getElementById('updateSearchValue').value.trim();
+            const updateData = document.getElementById('updateNewValues').value.trim();
+
+            if (!tableName) {
+                addLog('Please select a table first', 'error');
+                return;
+            }
+
+            if (!columnName || !value || !updateData) {
+                addLog('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/row/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName, columnName, value, updateData })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation UpdateRow completed successfully: ${result.message}`, 'success');
+                    closeModal('updateRow');
+                    await loadTableData();
+                } else {
+                    addLog(`Operation UpdateRow failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function deleteRow() {
+            const tableName = document.getElementById('tableSelect').value;
+            const columnName = document.getElementById('deleteColumn').value.trim();
+            const value = document.getElementById('deleteValue').value.trim();
+
+            if (!tableName) {
+                addLog('Please select a table first', 'error');
+                return;
+            }
+
+            if (!columnName || !value) {
+                addLog('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/row/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName, columnName, value })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation DeleteRow completed successfully: ${result.message}`, 'success');
+                    closeModal('deleteRow');
+                    await loadTableData();
+                } else {
+                    addLog(`Operation DeleteRow failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function queryRows() {
+            const tableName = document.getElementById('tableSelect').value;
+            const columnName = document.getElementById('queryColumn').value.trim();
+            const value = document.getElementById('queryValue').value.trim();
+
+            if (!tableName) {
+                addLog('Please select a table first', 'error');
+                return;
+            }
+
+            if (!columnName || !value) {
+                addLog('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/row/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName, columnName, value })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    displayTable(result.data);
+                    addLog(`Operation QueryRows completed successfully: Found ${result.data.length} row(s)`, 'success');
+                    closeModal('queryRow');
+                } else {
+                    addLog(`Operation QueryRows failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function copyTable() {
+            const sourceTableName = document.getElementById('copySourceTable').value.trim();
+            const newTableName = document.getElementById('copyNewTable').value.trim();
+
+            if (!sourceTableName || !newTableName) {
+                addLog('Please enter both table names', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/table/copy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sourceTableName, newTableName })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation CopyTable completed successfully: ${result.message}`, 'success');
+                    closeModal('copyTable');
+                    await loadTables();
+                } else {
+                    addLog(`Operation CopyTable failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function removeCurrentTable() {
+            const tableName = document.getElementById('tableSelect').value;
+            if (!tableName) {
+                addLog('Please select a table first', 'error');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to remove table "${tableName}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/table/remove', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tableName })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    addLog(`Operation RemoveTable completed successfully: ${result.message}`, 'success');
+                    document.getElementById('tableSelect').value = '';
+                    document.getElementById('dataGrid').innerHTML = '<div class="empty-state">Select a table to view data</div>';
+                    await loadTables();
+                } else {
+                    addLog(`Operation RemoveTable failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                addLog(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        loadTables();
+        addLog('In-Memory Data Engine initialized', 'info');
+    </script>
+</body>
+</html>

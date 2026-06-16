@@ -1,0 +1,14 @@
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.AssemblyInfoInputs.cache
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.AssemblyInfo.cs
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.csproj.CoreCompileInputs.cache
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\bin\Debug\net10.0\MemoryDataEngine.exe
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\bin\Debug\net10.0\MemoryDataEngine.deps.json
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\bin\Debug\net10.0\MemoryDataEngine.runtimeconfig.json
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\bin\Debug\net10.0\MemoryDataEngine.dll
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\bin\Debug\net10.0\MemoryDataEngine.pdb
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.dll
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\refint\MemoryDataEngine.dll
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.pdb
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\MemoryDataEngine.genruntimeconfig.cache
+C:\Users\tehil\OneDrive\מסמכים\לימודים\2\Design patterns\MemoryDataEngine\MemoryDataEngine\obj\Debug\net10.0\ref\MemoryDataEngine.dll
